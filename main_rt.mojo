@@ -114,29 +114,20 @@ fn _match_or(
 fn _match_repeat(
     nodes: List[RegexNode], node: RepeatNode, text: String, start_pos: Int
 ) -> MatchResult:
-    """Internal function to match a repetition node (runtime version)."""
     var matches = 0
     var total_consumed = 0
     var pos = start_pos
-
-    # Try to match as many times as possible (greedy)
     while True:
         if node.maximum_times >= 0 and matches >= node.maximum_times:
             break
-
         var result = _match_node(nodes, node.repeated, text, pos)
         if not result.matched:
             break
-
-        # Prevent infinite loop on zero-length matches
         if result.chars_consumed == 0:
             break
-
         matches += 1
         total_consumed += result.chars_consumed
         pos += result.chars_consumed
-
-    # Check if we met the minimum requirement
     if matches >= node.minimum_times:
         return MatchResult(True, total_consumed)
     else:

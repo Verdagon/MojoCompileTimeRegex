@@ -13,6 +13,7 @@ from benchmark import keep
 from time import perf_counter_ns
 
 
+@no_inline
 fn matches(text: String) -> Bool:
     var total_consumed = 0
     var pos = 0
